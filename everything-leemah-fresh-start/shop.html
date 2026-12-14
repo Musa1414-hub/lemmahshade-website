@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop luxury sunglasses and eyewear from Everythingleemah.">
+  <title>Shop the Collection | Everythingleemah</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="static/preview.js"></script>
+  <script defer src="static/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Everythingleemah<span>Think fashion, Think us.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a class="active" href="shop.html">Shop</a>
+      <a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      <a href="login.html">Admin</a><a href="shop.html?saved=1">Saved <span class="wishlist-count">0</span></a>
+      <a class="nav-bag" href="cart.html">Bag <span class="nav-count" data-cart-count>0</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero shop-hero">
+      <p class="eyebrow">Everythingleemah · The collection</p>
+      <h1>Find your frame.</h1>
+      <p>Think fashion, Think us.</p>
+      <span class="page-hero-mark" aria-hidden="true">EL</span>
+    </section>
+    <section class="section shop-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Curated for you</p><h2>Shop the collection</h2></div>
+        <span class="collection-count" data-style-count>3 styles</span>
+      </div>
+      <form class="shop-filters" action="shop.html" method="get" data-preview-filters>
+        <label class="search-field">Find your frame
+          <input type="search" name="q" placeholder="Try “cat-eye” or “oversized”">
+        </label>
+        <label>Price
+          <select name="max_price">
+            <option value="">Any price</option>
+            <option value="750">Up to R750</option>
+            <option value="800">Up to R800</option>
+            <option value="900">Up to R900</option>
+            <option value="1000">Up to R1,000</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select name="sort">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="price-high">Price: high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <button class="filter-submit" type="submit">Show frames <span aria-hidden="true">↗</span></button>
+        <button class="saved-filter" type="button" aria-pressed="false">♡ Saved frames</button>
+        <a class="filter-clear" href="shop.html">Clear</a>
+      </form>
+      <p class="results-label" aria-live="polite" data-results-label>3 frames to explore</p>
+      <div class="product-grid" data-product-grid></div>
+      <p class="wishlist-empty" hidden>No saved frames yet. Tap the heart on a style to keep it here.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Everythingleemah</a><p>Think fashion, Think us.</p>
+    <p>Kindly send a DM / WhatsApp 061 959 2520 to order</p>
+    <p><a class="footer-social" href="https://www.instagram.com/everythingleemah1_backup/" target="_blank" rel="noopener noreferrer" aria-label="Follow Everythingleemah on Instagram">Instagram ↗</a></p>
+    <p class="footer-bottom">© Everythingleemah · South Africa</p>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/27619592520" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+</body>
+</html>

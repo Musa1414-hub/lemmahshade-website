@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: leemahshades-storefront
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --config gunicorn.conf.py app:app
+    healthCheckPath: /
+    domains:
+      - leemahshades.online
+    renderSubdomainPolicy: disabled
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: PUBLIC_BASE_URL
+        value: https://leemahshades.online
+      - key: GUNICORN_WORKERS
+        value: "1"

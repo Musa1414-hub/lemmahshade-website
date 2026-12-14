@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 950" role="img" aria-labelledby="title description">
+  <title id="title">The Leemah Edit sunglasses</title>
+  <desc id="description">Original product-style illustration of oversized dark tortoiseshell sunglasses on a warm studio backdrop.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6eee5"/>
+      <stop offset=".58" stop-color="#ead9ca"/>
+      <stop offset="1" stop-color="#d8bca9"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#9b7564"/>
+      <stop offset=".36" stop-color="#5a4038"/>
+      <stop offset="1" stop-color="#211e1d"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6b3f2a"/>
+      <stop offset=".3" stop-color="#2f211c"/>
+      <stop offset=".68" stop-color="#765033"/>
+      <stop offset="1" stop-color="#241b18"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff5e7" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff5e7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="tortoise" width="116" height="94" patternUnits="userSpaceOnUse">
+      <rect width="116" height="94" fill="url(#frame)"/>
+      <path d="M5 10 34 3l18 13-7 18-31 6-14-14Zm63 38 27-16 20 10-5 25-32 14-18-16ZM22 69l22-12 17 10-8 23-26 5-13-13Z" fill="#b47b43" opacity=".58"/>
+      <path d="m75 5 18-9 20 12-5 15-24 6-15-9ZM-8 49l18-7 15 13-3 17-22 8-11-15Z" fill="#d0a06a" opacity=".36"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="17"/>
+      <feOffset dy="24"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="leftLens"><path d="M126 389c4-37 33-61 73-61h99c31 0 50 19 46 50l-15 119c-5 38-31 59-70 59h-52c-43 0-68-22-75-63l-9-66c-2-16-1-28 3-38Z"/></clipPath>
+    <clipPath id="rightLens"><path d="M458 378c-4-31 15-50 46-50h99c40 0 69 24 73 61 4 10 5 22 3 38l-9 66c-7 41-32 63-75 63h-52c-39 0-65-21-70-59Z"/></clipPath>
+  </defs>
+  <rect width="800" height="950" fill="url(#background)"/>
+  <circle cx="640" cy="188" r="152" fill="#fff8ef" opacity=".4"/>
+  <path d="M0 690c158-80 275-92 407-54s247 34 393-40v354H0Z" fill="#d7bba7" opacity=".23"/>
+  <ellipse cx="400" cy="638" rx="280" ry="48" fill="#523b30" opacity=".16"/>
+  <g filter="url(#shadow)" transform="rotate(-5 400 450)">
+    <path d="M124 411 35 369c-18-8-28-1-23 13l117 95Zm552 0 89-42c18-8 28-1 23 13L671 477Z" fill="#251c19" stroke="#38251c" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M126 389c4-37 33-61 73-61h99c31 0 50 19 46 50l-15 119c-5 38-31 59-70 59h-52c-43 0-68-22-75-63l-9-66c-2-16-1-28 3-38Z" fill="url(#tortoise)" stroke="#251b17" stroke-width="17"/>
+    <path d="M458 378c-4-31 15-50 46-50h99c40 0 69 24 73 61 4 10 5 22 3 38l-9 66c-7 41-32 63-75 63h-52c-39 0-65-21-70-59Z" fill="url(#tortoise)" stroke="#251b17" stroke-width="17"/>
+    <path d="M342 385c28-22 83-22 116 0l-4 22c-35-16-74-16-108 0Z" fill="#33221b" stroke="#211916" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M145 397c5-25 24-39 54-39h94c20 0 31 12 28 31l-15 105c-4 29-20 45-50 45h-43c-30 0-47-15-52-45l-10-62c-4-18-6-28-6-35Z" fill="url(#lens)"/>
+    <path d="M478 389c-3-19 8-31 28-31h94c30 0 49 14 54 39 0 7-2 17-6 35l-10 62c-5 30-22 45-52 45h-43c-30 0-46-16-50-45Z" fill="url(#lens)"/>
+    <g clip-path="url(#leftLens)">
+      <path d="M152 382c56-30 108-36 174-27-48 18-85 45-118 85-22 27-42 63-52 98-18-49-20-105-4-156Z" fill="url(#glint)" opacity=".6"/>
+      <path d="M156 400c44-21 75-24 114-22" fill="none" stroke="#f8e6d3" stroke-width="7" stroke-linecap="round" opacity=".58"/>
+    </g>
+    <g clip-path="url(#rightLens)">
+      <path d="M472 355c66-9 118-3 174 27 16 51 14 107-4 156-10-35-30-71-52-98-33-40-70-67-118-85Z" fill="url(#glint)" opacity=".55"/>
+      <path d="M529 378c39-2 70 1 114 22" fill="none" stroke="#f8e6d3" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <path d="M141 371c27-31 56-43 102-43m220 0c46 0 75 12 102 43" fill="none" stroke="#d09a5e" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M115 386h-30m600 0h30" stroke="#d4aa79" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="820" text-anchor="middle" fill="#765e51" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="5">EVERYTHINGLEEMAH · EYEWEAR</text>
+</svg>

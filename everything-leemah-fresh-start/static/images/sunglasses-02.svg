@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 950" role="img" aria-labelledby="title description">
+  <title id="title">Golden Hour sunglasses</title>
+  <desc id="description">Original product-style illustration of honey-gold cat-eye sunglasses with warm gradient lenses on a soft peach studio backdrop.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f7eee2"/>
+      <stop offset=".55" stop-color="#efd6c0"/>
+      <stop offset="1" stop-color="#d9b392"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f2d2a0"/>
+      <stop offset=".45" stop-color="#ad7040"/>
+      <stop offset="1" stop-color="#633d29"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#d3a27c"/>
+      <stop offset=".43" stop-color="#806050"/>
+      <stop offset="1" stop-color="#342a27"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff4e6" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff4e6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="17"/>
+      <feOffset dy="24"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="leftLens"><path d="M119 401c10-35 43-59 83-63l115-11c31-3 51 16 47 47l-16 112c-5 38-32 59-71 59h-58c-43 0-69-22-75-62l-25-82Z"/></clipPath>
+    <clipPath id="rightLens"><path d="M436 374c-4-31 16-50 47-47l115 11c40 4 73 28 83 63l-25 82c-6 40-32 62-75 62h-58c-39 0-66-21-71-59Z"/></clipPath>
+  </defs>
+  <rect width="800" height="950" fill="url(#background)"/>
+  <circle cx="185" cy="202" r="148" fill="#fff7e9" opacity=".5"/>
+  <path d="M0 708c124-52 265-86 414-41s243 53 386-7v290H0Z" fill="#d8b898" opacity=".26"/>
+  <ellipse cx="400" cy="636" rx="276" ry="46" fill="#644530" opacity=".15"/>
+  <g filter="url(#shadow)" transform="rotate(4 400 450)">
+    <path d="m124 406-88-29c-19-7-28 1-21 16l115 76Zm552 0 88-29c19-7 28 1 21 16l-115 76Z" fill="#68452e" stroke="#513522" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M119 401c10-35 43-59 83-63l115-11c31-3 51 16 47 47l-16 112c-5 38-32 59-71 59h-58c-43 0-69-22-75-62l-25-82Z" fill="url(#frame)" stroke="#583821" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M436 374c-4-31 16-50 47-47l115 11c40 4 73 28 83 63l-25 82c-6 40-32 62-75 62h-58c-39 0-66-21-71-59Z" fill="url(#frame)" stroke="#583821" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M355 387c27-17 63-17 90 0l-3 22c-25-12-58-12-84 0Z" fill="#9e6840" stroke="#513522" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M137 405c10-26 35-43 68-47l111-10c20-2 31 11 28 30l-14 99c-4 29-20 44-50 44h-55c-30 0-47-15-52-45l-25-71Z" fill="url(#lens)"/>
+    <path d="M456 378c-3-19 8-32 28-30l111 10c33 4 58 21 68 47l-25 71c-5 30-22 45-52 45h-55c-30 0-46-15-50-44Z" fill="url(#lens)"/>
+    <g clip-path="url(#leftLens)">
+      <path d="M132 408c40-39 99-58 176-58-43 22-82 61-107 111-12 24-19 47-23 72-33-35-49-79-46-125Z" fill="url(#reflection)" opacity=".58"/>
+      <path d="M154 405c35-21 68-30 111-35" fill="none" stroke="#f9e4ca" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <g clip-path="url(#rightLens)">
+      <path d="M492 350c77 0 136 19 176 58 3 46-13 90-46 125-4-25-11-48-23-72-25-50-64-89-107-111Z" fill="url(#reflection)" opacity=".58"/>
+      <path d="M535 370c43 5 76 14 111 35" fill="none" stroke="#f9e4ca" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    </g>
+    <path d="M142 385c21-26 44-37 76-42m364 0c32 5 55 16 76 42" fill="none" stroke="#ffe0ad" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+    <circle cx="115" cy="400" r="8" fill="#e2bb7d"/>
+    <circle cx="685" cy="400" r="8" fill="#e2bb7d"/>
+  </g>
+  <text x="400" y="820" text-anchor="middle" fill="#805d43" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="5">EVERYTHINGLEEMAH · EYEWEAR</text>
+</svg>

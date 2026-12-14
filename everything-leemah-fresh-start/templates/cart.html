@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your Everythingleemah eyewear bag.">
+  <title>Your Bag | Everythingleemah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-customer-wishlist="{{ customer_wishlist_ids|tojson|forceescape }}" data-customer-authenticated="{{ 'true' if customer_logged_in else 'false' }}" data-wishlist-url="{{ url_for('save_customer_wishlist') }}" data-csrf-token="{{ csrf_token }}">
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}">{{ brand_name }}<span>{{ slogan }}</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('account') if customer_logged_in else url_for('customer_login') }}">{{ 'My account' if customer_logged_in else 'Sign in' }}</a>
+      <a href="{{ url_for('login') }}">Admin</a><a href="{{ url_for('shop', saved='1') }}">Saved <span class="wishlist-count">0</span></a>
+      <a class="nav-bag active" href="{{ url_for('cart') }}">Bag <span class="nav-count">{{ cart_count }}</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero compact-hero">
+      <p class="eyebrow">Saved for your next sunny day</p>
+      <h1>Your bag</h1>
+      <p>{{ slogan }}</p>
+    </section>
+    <section class="section cart-section">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-list">{% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% if cart_items %}
+      <div class="cart-layout">
+        <div class="cart-items">
+          {% for entry in cart_items %}
+          <article class="cart-item">
+            <a class="cart-thumb" href="{{ url_for('product', product_id=entry.product.id) }}"><img src="{{ entry.product.image }}" alt="Product photo of {{ entry.product.name }}"></a>
+            <div class="cart-item-info">
+              <a href="{{ url_for('product', product_id=entry.product.id) }}"><h2>{{ entry.product.name }}</h2></a>
+              <p>{{ entry.product.price|money }}</p>
+              <form class="quantity-form" action="{{ url_for('cart') }}" method="post">
+                <input type="hidden" name="action" value="update">
+                <input type="hidden" name="product_id" value="{{ entry.product.id }}">
+                <label for="quantity-{{ entry.product.id }}">Qty</label>
+                <input id="quantity-{{ entry.product.id }}" name="quantity" type="number" min="1" max="99" value="{{ entry.quantity }}">
+                <button class="text-link" type="submit">Update</button>
+              </form>
+              <form action="{{ url_for('cart') }}" method="post">
+                <input type="hidden" name="action" value="remove">
+                <input type="hidden" name="product_id" value="{{ entry.product.id }}">
+                <button class="remove-link" type="submit">Remove</button>
+              </form>
+            </div>
+            <strong class="cart-subtotal">{{ entry.subtotal|money }}</strong>
+          </article>
+          {% endfor %}
+        </div>
+        <aside class="cart-summary">
+          <p class="eyebrow">A good choice</p><h2>Order summary</h2>
+          <div class="summary-row"><span>Subtotal</span><strong>{{ total|money }}</strong></div>
+          <p class="order-note">Delivery details and payment can be confirmed with us on WhatsApp.</p>
+          <a class="button button-dark button-wide" href="{{ whatsapp_checkout }}" target="_blank" rel="noopener noreferrer">Order on WhatsApp <span aria-hidden="true">↗</span></a>
+          <p class="order-note">{{ order_cta }}</p>
+        </aside>
+      </div>
+      {% else %}
+      <div class="empty-cart">
+        <p class="eyebrow">A little empty here</p><h2>Your bag is waiting<br><em>for something lovely.</em></h2>
+        <a class="button button-dark" href="{{ url_for('shop') }}">Explore the collection <span aria-hidden="true">↗</span></a>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="{{ url_for('home') }}">{{ brand_name }}</a><p>{{ slogan }}</p>
+    <p>{{ order_cta }}</p>
+    <p><a class="footer-social" href="https://www.instagram.com/everythingleemah1_backup/" target="_blank" rel="noopener noreferrer" aria-label="Follow Everythingleemah on Instagram">Instagram ↗</a></p>
+    <p class="footer-bottom">© {{ brand_name }} · South Africa</p>
+  </footer>
+  <a class="whatsapp-float" href="{{ whatsapp_link }}" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+</body>
+</html>

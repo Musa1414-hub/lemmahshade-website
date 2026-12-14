@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Everythingleemah hero campaign image placeholder</title>
+  <desc id="description">An original illustrated sunglasses campaign placeholder. Replace with an Everythingleemah campaign photograph.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#09090b"/>
+      <stop offset=".48" stop-color="#290a10"/>
+      <stop offset="1" stop-color="#820c1e"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e93e49" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#9a1024" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#4f2528"/>
+      <stop offset=".45" stop-color="#191719"/>
+      <stop offset="1" stop-color="#08090b"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f2d5c9"/>
+      <stop offset=".18" stop-color="#9b6560"/>
+      <stop offset=".62" stop-color="#392629"/>
+      <stop offset="1" stop-color="#e2aaa0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#background)"/>
+  <ellipse cx="1170" cy="480" rx="560" ry="540" fill="url(#glow)"/>
+  <path d="M898 0h702v1000h-438c165-277 125-690-264-1000Z" fill="#efb6a7" opacity=".035"/>
+  <path d="M0 850c360-95 671-75 1020 15s425 51 580-5v140H0Z" fill="#070709" opacity=".56"/>
+  <g transform="translate(780 350) rotate(-8 260 100) scale(1.05)" stroke="url(#frame)" stroke-width="24" stroke-linejoin="round">
+    <path d="M14 0h208c25 0 43 18 43 42l-12 116c-4 39-35 66-74 66h-80c-42 0-73-28-78-69L7 43C4 18 10 5 14 0Z" fill="url(#lens)"/>
+    <path d="M302 0h208c4 0 10 18 7 43l-14 112c-5 41-36 69-78 69h-80c-39 0-70-27-74-66L259 42c0-24 18-42 43-42Z" fill="url(#lens)"/>
+    <path d="M257 53c13-14 32-19 47-19" fill="none" stroke="#e4b7aa" stroke-width="21"/>
+    <path d="M8 28-83 4M514 28l89-33" fill="none" stroke="#d7a299" stroke-width="19" stroke-linecap="round"/>
+    <path d="M51 23c42-12 103-11 149 0M347 23c46-11 107-12 149 0" fill="none" stroke="#ffe8df" stroke-width="7" opacity=".58"/>
+    <circle cx="37" cy="31" r="8" fill="#f3d9d0" stroke="none"/>
+    <circle cx="486" cy="31" r="8" fill="#f3d9d0" stroke="none"/>
+  </g>
+  <text x="1515" y="955" text-anchor="end" fill="#f4d8cf" opacity=".7" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">HERO IMAGE PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Secure Everythingleemah admin access.">
+  <title>Admin Login | Everythingleemah</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script defer src="static/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Everythingleemah<span>Think fashion, Think us.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a><a href="shop.html">Shop</a>
+      <a href="about.html">About Us</a><a href="contact.html">Contact</a>
+      <a class="active" href="login.html">Admin</a><a href="shop.html?saved=1">Saved <span class="wishlist-count">0</span></a>
+      <a class="nav-bag" href="cart.html">Bag <span class="nav-count" data-cart-count>0</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="login-wrap">
+      <div class="login-card fade-in">
+        <p class="eyebrow">Everythingleemah · Think fashion, Think us.</p>
+        <h1>Admin access</h1>
+        <p class="login-intro">Product management is available only through the authenticated Flask dashboard.</p>
+        <div class="preview-notice">
+          This standalone HTML page cannot authenticate administrators. Start the Flask app and sign in with your configured admin credentials.
+        </div>
+        <a class="button button-dark button-wide" href="http://127.0.0.1:5001/login">Open secure admin sign in <span aria-hidden="true">↗</span></a>
+        <a class="text-link login-back" href="index.html">Back to the store <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="index.html">Everythingleemah</a><p>Think fashion, Think us.</p>
+    <p>Kindly send a DM / WhatsApp 061 959 2520 to order</p>
+    <p><a class="footer-social" href="https://www.instagram.com/everythingleemah1_backup/" target="_blank" rel="noopener noreferrer" aria-label="Follow Everythingleemah on Instagram">Instagram ↗</a></p>
+    <p class="footer-bottom">© Everythingleemah · South Africa</p>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/27619592520" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+</body>
+</html>

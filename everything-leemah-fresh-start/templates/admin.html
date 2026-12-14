@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage the Everythingleemah eyewear collection.">
+  <title>Admin Dashboard | Everythingleemah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-customer-wishlist="{{ customer_wishlist_ids|tojson|forceescape }}" data-customer-authenticated="{{ 'true' if customer_logged_in else 'false' }}" data-wishlist-url="{{ url_for('save_customer_wishlist') }}" data-csrf-token="{{ csrf_token }}">
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}">{{ brand_name }}<span>{{ slogan }}</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('account') if customer_logged_in else url_for('customer_login') }}">{{ 'My account' if customer_logged_in else 'Sign in' }}</a>
+      <a class="active" href="{{ url_for('admin') }}">Admin</a><a href="{{ url_for('shop', saved='1') }}">Saved <span class="wishlist-count">0</span></a>
+      <a class="nav-bag" href="{{ url_for('cart') }}">Bag <span class="nav-count">{{ cart_count }}</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero compact-hero admin-hero">
+      <p class="eyebrow fade-in">Everythingleemah · {{ slogan }}</p>
+      <h1 class="fade-in">Collection dashboard</h1>
+      <p class="fade-in">Manage your eyewear edit</p>
+    </section>
+    <section class="section admin-section">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-list">{% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      <div class="admin-overview fade-in">
+        <article><span>Live styles</span><strong>{{ products|length }}</strong><small>Available in the shop</small></article>
+        <article><span>Order channel</span><strong>WhatsApp</strong><small>+27 61 959 2520</small></article>
+      </div>
+      <div class="admin-heading">
+        <div><p class="eyebrow">Product management</p><h2 class="fade-in">{{ "Edit product" if edit_product else "Add a product" }}</h2></div>
+        <div class="admin-heading-actions">
+          <a class="text-link" href="{{ url_for('shop') }}">View live shop ↗</a>
+          <form action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+            <button class="text-link" type="submit">Sign out ↗</button>
+          </form>
+        </div>
+      </div>
+      <form class="admin-product-form" action="{{ url_for('admin') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+        {% if edit_product %}<input type="hidden" name="product_id" value="{{ edit_product.id }}">{% endif %}
+        <label>Product name<input name="name" required maxlength="120" value="{{ edit_product.name if edit_product else '' }}" placeholder="e.g. The Leemah Edit"></label>
+        <label>Price (R)<input name="price" type="number" min="0" step="0.01" required value="{{ edit_product.price if edit_product else '' }}" placeholder="899.00"></label>
+        <label class="form-wide">Image path<input name="image" data-admin-image-path value="{{ edit_product.image if edit_product else '' }}" placeholder="/static/images/everyday-classic.webp"><small>Use an existing image from /static/images/, or upload a new photo below.</small></label>
+        <div class="form-wide admin-upload-row">
+          <label>Upload a product photo<input type="file" name="image_file" data-admin-image-upload accept=".jpg,.jpeg,.png,.webp"><small>JPG, PNG, or WebP · up to 8 MB</small></label>
+          <img class="admin-image-preview" data-admin-image-preview src="{{ edit_product.image if edit_product else '' }}" alt="Selected product image preview" {% if not edit_product %}hidden{% endif %}>
+        </div>
+        <label class="form-wide">Product description<textarea name="description" rows="4" required maxlength="2000" placeholder="Describe the shape, details, and feel of this frame.">{{ edit_product.description if edit_product else '' }}</textarea></label>
+        <div class="form-wide form-actions">
+          <button class="button button-dark" type="submit">{{ "Save changes" if edit_product else "Add product" }} <span aria-hidden="true">↗</span></button>
+          {% if edit_product %}<a class="text-link" href="{{ url_for('admin') }}">Cancel edit</a>{% endif %}
+        </div>
+      </form>
+
+      <div class="admin-heading product-list-heading fade-in">
+        <div><p class="eyebrow">In your store</p><h2>Products <span class="collection-count">({{ products|length }})</span></h2></div>
+      </div>
+      <div class="admin-product-list">
+        {% for item in products %}
+        <article class="admin-product-row">
+          <img src="{{ item.image }}" alt="Product photo of {{ item.name }}">
+          <div class="admin-product-info"><h3>{{ item.name }}</h3><span>{{ item.price|money }}</span><p>{{ item.description }}</p><small>{{ item.image }}</small></div>
+          <div class="admin-row-actions">
+            <a class="text-link" href="{{ url_for('admin', edit=item.id) }}">Edit</a>
+            <form action="{{ url_for('admin') }}" method="post" data-confirm="Delete {{ item.name }}? This cannot be undone.">
+              <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="action" value="delete"><input type="hidden" name="product_id" value="{{ item.id }}">
+              <button class="remove-link" type="submit">Delete</button>
+            </form>
+          </div>
+        </article>
+        {% else %}
+        <p class="empty-note">No products yet. Add your first product above.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="{{ url_for('home') }}">{{ brand_name }}</a><p>{{ slogan }}</p>
+    <p>{{ order_cta }}</p>
+    <p><a class="footer-social" href="https://www.instagram.com/everythingleemah1_backup/" target="_blank" rel="noopener noreferrer" aria-label="Follow Everythingleemah on Instagram">Instagram ↗</a></p>
+    <p class="footer-bottom">© {{ brand_name }} · South Africa</p>
+  </footer>
+  <a class="whatsapp-float" href="{{ whatsapp_link }}" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+</body>
+</html>

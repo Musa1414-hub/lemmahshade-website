@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 950" role="img" aria-labelledby="title description">
+  <title id="title">Everythingleemah founder portrait placeholder</title>
+  <desc id="description">Replace with a portrait of the Everythingleemah founder.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f4e3d8"/>
+      <stop offset="1" stop-color="#d8b7aa"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#9b6261"/>
+      <stop offset="1" stop-color="#694447"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="950" fill="url(#background)"/>
+  <circle cx="595" cy="170" r="155" fill="#f8eee5" opacity=".6"/>
+  <path d="M92 950c20-170 113-285 308-285s290 115 308 285H92Z" fill="url(#dress)"/>
+  <path d="M284 404c-21-146 33-248 119-248 91 0 150 102 121 248-18 91-71 153-123 153-54 0-103-62-117-153Z" fill="#9c6856"/>
+  <path d="M270 391c-26-146 21-282 132-282 102 0 156 82 144 242-31-10-51-36-63-75-45 44-113 70-208 70Z" fill="#332926"/>
+  <path d="M331 382c18-12 37-12 54 0M423 382c18-12 37-12 54 0" fill="none" stroke="#382d29" stroke-width="8" stroke-linecap="round"/>
+  <path d="M389 440c10 6 22 6 31 0" fill="none" stroke="#6b413a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M358 494c28 17 64 17 92 0" fill="none" stroke="#76453f" stroke-width="8" stroke-linecap="round"/>
+  <path d="m306 354 84-3 3 56-83 2c-18 1-28-10-28-26s9-27 24-29Zm113-3 83 3c16 2 25 13 24 29s-11 27-29 26l-81-2 3-56Z" fill="none" stroke="#282221" stroke-width="10"/>
+  <path d="M391 368c9-7 19-7 29 0" fill="none" stroke="#282221" stroke-width="9"/>
+  <path d="M330 658c45 55 95 76 144 0l44 46-116 246-116-246 44-46Z" fill="#f0ddd1"/>
+  <text x="400" y="865" text-anchor="middle" fill="#fff5ec" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="5">FOUNDER PORTRAIT</text>
+  <text x="400" y="900" text-anchor="middle" fill="#fff5ec" font-family="Georgia,serif" font-size="16" font-style="italic">Replace with founder photograph</text>
+</svg>

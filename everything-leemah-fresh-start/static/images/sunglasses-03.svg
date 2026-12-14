@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 950" role="img" aria-labelledby="title description">
+  <title id="title">Sunday Muse sunglasses</title>
+  <desc id="description">Original product-style illustration of refined round black sunglasses with dark olive lenses on a pale sage studio backdrop.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#edf0e9"/>
+      <stop offset=".55" stop-color="#d5ddd2"/>
+      <stop offset="1" stop-color="#b7c4b8"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ecd2a2"/>
+      <stop offset=".35" stop-color="#92744d"/>
+      <stop offset=".7" stop-color="#4f4436"/>
+      <stop offset="1" stop-color="#c5a36d"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#829081"/>
+      <stop offset=".4" stop-color="#46564a"/>
+      <stop offset="1" stop-color="#202b26"/>
+    </linearGradient>
+    <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#edf4e9" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#edf4e9" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="17"/>
+      <feOffset dy="24"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="leftLens"><circle cx="256" cy="432" r="116"/></clipPath>
+    <clipPath id="rightLens"><circle cx="544" cy="432" r="116"/></clipPath>
+  </defs>
+  <rect width="800" height="950" fill="url(#background)"/>
+  <circle cx="618" cy="207" r="154" fill="#f7f6ec" opacity=".48"/>
+  <path d="M0 722c167-80 292-55 421-20s234 41 379-23v271H0Z" fill="#aebbad" opacity=".25"/>
+  <ellipse cx="400" cy="636" rx="267" ry="43" fill="#314137" opacity=".15"/>
+  <g filter="url(#shadow)" transform="rotate(-3 400 450)">
+    <path d="M145 405 44 380c-18-4-26 4-18 17l120 64Zm510 0 101-25c18-4 26 4 18 17l-120 64Z" fill="#3b342b" stroke="#302a23" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="256" cy="432" r="132" fill="url(#metal)" stroke="#322b22" stroke-width="9"/>
+    <circle cx="544" cy="432" r="132" fill="url(#metal)" stroke="#322b22" stroke-width="9"/>
+    <circle cx="256" cy="432" r="117" fill="url(#lens)"/>
+    <circle cx="544" cy="432" r="117" fill="url(#lens)"/>
+    <path d="M388 416c24-22 48-22 72 0l-7 16c-20-12-39-12-58 0Z" fill="url(#metal)" stroke="#4c4030" stroke-width="5"/>
+    <path d="M160 411c20-12 45-18 72-20m240 0c27 2 52 8 72 20" fill="none" stroke="#ead6ac" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <g clip-path="url(#leftLens)">
+      <path d="M138 357c44-40 105-54 180-36-45 19-78 54-101 101-17 35-25 73-27 111-39-45-57-108-52-176Z" fill="url(#reflection)" opacity=".57"/>
+      <path d="M169 382c29-20 61-31 97-34" fill="none" stroke="#eff4e8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <g clip-path="url(#rightLens)">
+      <path d="M482 321c75-18 136-4 180 36 5 68-13 131-52 176-2-38-10-76-27-111-23-47-56-82-101-101Z" fill="url(#reflection)" opacity=".57"/>
+      <path d="M534 348c36 3 68 14 97 34" fill="none" stroke="#eff4e8" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    </g>
+    <path d="M126 427c10-12 18-17 31-19m517 0c13 2 21 7 31 19" fill="none" stroke="#d6b77d" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="142" cy="425" r="7" fill="#ead6ac"/>
+    <circle cx="658" cy="425" r="7" fill="#ead6ac"/>
+  </g>
+  <text x="400" y="820" text-anchor="middle" fill="#516052" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="5">EVERYTHINGLEEMAH · EYEWEAR</text>
+</svg>
