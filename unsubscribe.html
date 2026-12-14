@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage Everythingleemah product announcement emails.">
+  <title>Email Preferences | Everythingleemah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-customer-wishlist="{{ customer_wishlist_ids|tojson|forceescape }}" data-customer-authenticated="{{ 'true' if customer_logged_in else 'false' }}" data-wishlist-url="{{ url_for('save_customer_wishlist') }}" data-csrf-token="{{ csrf_token }}">
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}">{{ brand_name }}<span>{{ slogan }}</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('customer_login') }}">Sign in</a><a href="{{ url_for('login') }}">Admin</a>
+    </nav>
+  </header>
+  <main>
+    <section class="login-wrap">
+      <div class="login-card fade-in">
+        <p class="eyebrow">Everythingleemah · {{ slogan }}</p>
+        {% if not token_valid %}
+          <h1>Link not valid.</h1>
+          <p class="login-intro">This email preference link is invalid.</p>
+        {% elif unsubscribed %}
+          <h1>You’re unsubscribed.</h1>
+          <p class="login-intro">You will no longer receive new-product emails from Everythingleemah.</p>
+        {% else %}
+          <h1>Manage email updates.</h1>
+          <p class="login-intro">Confirm to stop receiving new-product emails from Everythingleemah.</p>
+          <form class="login-form" action="{{ url_for('unsubscribe_email', token=token) }}" method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+            <button class="button button-dark button-wide" type="submit">Unsubscribe <span aria-hidden="true">↗</span></button>
+          </form>
+        {% endif %}
+        <a class="text-link login-back" href="{{ url_for('home') }}">Back to the store <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="{{ url_for('home') }}">{{ brand_name }}</a><p>{{ slogan }}</p>
+    <p class="footer-bottom">© {{ brand_name }} · South Africa</p>
+  </footer>
+</body>
+</html>

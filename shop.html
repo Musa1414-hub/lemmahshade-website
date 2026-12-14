@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop luxury sunglasses and eyewear from Everythingleemah.">
+  <title>Shop the Collection | Everythingleemah</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-customer-wishlist="{{ customer_wishlist_ids|tojson|forceescape }}" data-customer-authenticated="{{ 'true' if customer_logged_in else 'false' }}" data-wishlist-url="{{ url_for('save_customer_wishlist') }}" data-csrf-token="{{ csrf_token }}">
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}">{{ brand_name }}<span>{{ slogan }}</span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a><a class="active" href="{{ url_for('shop') }}">Shop</a>
+      <a href="{{ url_for('about') }}">About Us</a><a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('account') if customer_logged_in else url_for('customer_login') }}">{{ 'My account' if customer_logged_in else 'Sign in' }}</a>
+      <a href="{{ url_for('login') }}">Admin</a><a href="{{ url_for('shop', saved='1') }}">Saved <span class="wishlist-count">0</span></a>
+      <a class="nav-bag" href="{{ url_for('cart') }}">Bag <span class="nav-count">{{ cart_count }}</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero shop-hero">
+      <p class="eyebrow">Everythingleemah · The collection</p>
+      <h1>Find your frame.</h1>
+      <p>{{ slogan }}</p>
+      <span class="page-hero-mark" aria-hidden="true">EL</span>
+    </section>
+    <section class="section shop-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">Curated for you</p><h2>Shop the collection</h2></div>
+        <span class="collection-count">{{ products|length }} styles</span>
+      </div>
+      <form class="shop-filters" action="{{ url_for('shop') }}" method="get">
+        <label class="search-field">Find your frame
+          <input type="search" name="q" value="{{ query }}" placeholder="Try “cat-eye” or “oversized”">
+        </label>
+        <label>Price
+          <select name="max_price">
+            <option value="" {{ 'selected' if not max_price else '' }}>Any price</option>
+            <option value="750" {{ 'selected' if max_price == '750' else '' }}>Up to R750</option>
+            <option value="800" {{ 'selected' if max_price == '800' else '' }}>Up to R800</option>
+            <option value="900" {{ 'selected' if max_price == '900' else '' }}>Up to R900</option>
+            <option value="1000" {{ 'selected' if max_price == '1000' else '' }}>Up to R1,000</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select name="sort">
+            <option value="featured" {{ 'selected' if sort == 'featured' else '' }}>Featured</option>
+            <option value="price-low" {{ 'selected' if sort == 'price-low' else '' }}>Price: low to high</option>
+            <option value="price-high" {{ 'selected' if sort == 'price-high' else '' }}>Price: high to low</option>
+            <option value="name" {{ 'selected' if sort == 'name' else '' }}>Name</option>
+          </select>
+        </label>
+        <button class="filter-submit" type="submit">Show frames <span aria-hidden="true">↗</span></button>
+        <button class="saved-filter" type="button" aria-pressed="false">♡ Saved frames</button>
+        <a class="filter-clear" href="{{ url_for('shop') }}">Clear</a>
+      </form>
+      <p class="results-label" aria-live="polite">{{ products|length }} frames to explore</p>
+      <div class="product-grid">
+        {% for item in products %}
+        <article class="product-card fade-in" data-product-id="{{ item.id }}">
+          <button class="favorite-button" type="button" data-product-id="{{ item.id }}" data-product-name="{{ item.name }}" aria-label="Save {{ item.name }} to your wishlist" aria-pressed="false">♡</button>
+          <a class="product-image-link" href="{{ url_for('product', product_id=item.id) }}">
+            <img src="{{ item.image }}" alt="Product photo of {{ item.name }}">
+            <span class="image-label">VIEW THE FRAME</span>
+          </a>
+          <div class="product-details">
+            <a href="{{ url_for('product', product_id=item.id) }}"><h3>{{ item.name }}</h3></a>
+            <span>{{ item.price|money }}</span>
+          </div>
+          <form class="quick-add" action="{{ url_for('add_to_cart', product_id=item.id) }}" method="post">
+            <button type="submit">Add to bag <span aria-hidden="true">+</span></button>
+          </form>
+        </article>
+        {% else %}
+        <p class="empty-note">No eyewear is available just yet. Please check back soon.</p>
+        {% endfor %}
+      </div>
+      <p class="wishlist-empty" hidden>No saved frames yet. Tap the heart on a style to keep it here.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="footer-brand" href="{{ url_for('home') }}">{{ brand_name }}</a><p>{{ slogan }}</p>
+    <p>{{ order_cta }}</p>
+    <p><a class="footer-social" href="https://www.instagram.com/everythingleemah1_backup/" target="_blank" rel="noopener noreferrer" aria-label="Follow Everythingleemah on Instagram">Instagram ↗</a></p>
+    <p class="footer-bottom">© {{ brand_name }} · South Africa</p>
+  </footer>
+  <a class="whatsapp-float" href="{{ whatsapp_link }}" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">WhatsApp <span aria-hidden="true">↗</span></a>
+</body>
+</html>
